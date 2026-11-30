@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import "./quest.css";
 
 const QuestActive = createContext(true);
@@ -662,9 +662,9 @@ function CompositionPage() {
           </div>
         </div>
       </section>
-      <div className="pointer-events-none fixed bottom-3 right-3 z-50 w-[11.5rem] lg:hidden">
+      <QuestMiniPanel label="バトルの状況" mobileOnly>
         <CompositionBattle activeFighter={activeFighter} catHp={catHp} compact enemy={enemy} enemyDefeated={Boolean(enemyDefeated)} enemyHp={enemyHp} selected={selected} teacherHp={teacherHp} />
-      </div>
+      </QuestMiniPanel>
     </main>
   );
 }
@@ -1002,7 +1002,49 @@ function CompositionSugorokuMode({ onMenu, pets, player }: { onMenu: () => void;
           )}
         </aside>
       </section>
+      <QuestMiniPanel label="すごろくの状況">
+        <CompositionSugorokuMini
+          player={player} rival={rival} position={position} rivalPosition={rivalPosition}
+          turn={turn} dice={dice} rivalDice={rivalDice} rolling={diceRolling}
+          state={diceRolling ? "サイコロ回転中" : selected ? (selected.correct ? "正解！ 旅を続けよう" : "学びを確認中") : eventOpen ? "作曲イベントに回答中" : "サイコロを振ろう"}
+        />
+      </QuestMiniPanel>
     </main>
+  );
+}
+
+
+function QuestMiniPanel({ label, children, mobileOnly = false }: { label: string; children: ReactNode; mobileOnly?: boolean }) {
+  const [collapsed, setCollapsed] = useState(false);
+  return (
+    <aside className={`quest-mini-panel ${mobileOnly ? "quest-mini-mobile-only" : ""} ${collapsed ? "is-collapsed" : ""}`} aria-label={label}>
+      <button className="quest-mini-toggle" type="button" aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>
+        <span>{label}</span><span>{collapsed ? "開く ＋" : "閉じる ×"}</span>
+      </button>
+      <div className="quest-mini-content" hidden={collapsed}>{children}</div>
+    </aside>
+  );
+}
+
+function CompositionSugorokuMini({ player, rival, position, rivalPosition, turn, dice, rivalDice, rolling, state }: {
+  player: FighterKey; rival: FighterKey; position: number; rivalPosition: number; turn: number;
+  dice: number | null; rivalDice: number | null; rolling: boolean; state: string;
+}) {
+  return (
+    <div className={`composition-battle-mini quest-sugoroku-mini ${rolling ? "is-rolling" : ""}`}>
+      <p className="quest-mini-turn">TURN {turn}</p>
+      <div className="quest-mini-fighters">
+        {[{ fighter: player, pos: position, value: dice, label: "あなた" }, { fighter: rival, pos: rivalPosition, value: rivalDice, label: "ライバル" }].map(({ fighter, pos, value, label }) => (
+          <div className="quest-mini-fighter" key={label}>
+            <span className="quest-mini-role">{label}</span>
+            <img alt={fighterLabels[fighter]} src={`${import.meta.env.BASE_URL}quest-assets/composition-${fighter}-cut.png`} />
+            <strong>{pos + 1} / {allStages.length} マス</strong>
+            <span className="quest-mini-dice">🎲 {value ?? "—"}</span>
+          </div>
+        ))}
+      </div>
+      <p className="quest-mini-state" role="status">{state}</p>
+    </div>
   );
 }
 
