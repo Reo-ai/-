@@ -612,7 +612,7 @@ export function QuizApp({ active = true }) {
         <header className="top-bar">
           <div>
             <p className="eyebrow">コード進行マスタークイズ</p>
-            <h1>見て、押して、聴いて覚えるコード進行</h1>
+            <h1><span className="title-phrase">見て、押して、聴いて</span><span className="title-phrase">覚えるコード進行</span></h1>
           </div>
           <div className="progress-pill">
             <span>問題</span>

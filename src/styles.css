@@ -884,3 +884,5 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+.app-shell h1 .title-phrase{display:inline-block;max-width:100%}
