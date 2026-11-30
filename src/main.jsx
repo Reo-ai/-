@@ -1,6 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
+import AppShell from "./AppShell.jsx";
+
+const QuizActivityContext = React.createContext(true);
+function releaseQuizAudio(ref) {
+  const context = ref.current;
+  ref.current = null;
+  if (context && context.state !== "closed") context.close().catch(() => {});
+}
 
 const QUESTION_DATA = [
   {
@@ -553,8 +561,12 @@ function getProgressionGuide(question, mode) {
   ];
 }
 
-function App() {
+export function QuizApp({ active = true }) {
   const audioContextRef = useRef(null);
+  useEffect(() => {
+    if (!active) releaseQuizAudio(audioContextRef);
+  }, [active]);
+  useEffect(() => () => releaseQuizAudio(audioContextRef), []);
   const [mode, setMode] = useState("sort");
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedChords, setSelectedChords] = useState([]);
@@ -638,6 +650,7 @@ function App() {
   }
 
   return (
+    <QuizActivityContext.Provider value={active}>
     <main className="app-shell">
       <section className="quiz-stage" aria-live="polite">
         <div className="ambient ambient-one" />
@@ -729,6 +742,7 @@ function App() {
         )}
       </section>
     </main>
+    </QuizActivityContext.Provider>
   );
 }
 
@@ -943,6 +957,7 @@ function QuizActions({
 }
 
 function DawPlayer({ question, audioContextRef }) {
+  const active = React.useContext(QuizActivityContext);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackLabel, setPlaybackLabel] = useState("再生");
   const [playhead, setPlayhead] = useState(-1);
@@ -955,6 +970,8 @@ function DawPlayer({ question, audioContextRef }) {
   useEffect(
     () => () => {
       timerRef.current.forEach((timerId) => window.clearTimeout(timerId));
+      timerRef.current = [];
+      releaseQuizAudio(audioContextRef);
     },
     [],
   );
@@ -972,7 +989,12 @@ function DawPlayer({ question, audioContextRef }) {
     });
   }, [playhead, totalSteps]);
 
+  useEffect(() => {
+    if (!active) stopDemo();
+  }, [active]);
+
   function stopDemo() {
+    releaseQuizAudio(audioContextRef);
     timerRef.current.forEach((timerId) => window.clearTimeout(timerId));
     timerRef.current = [];
     setIsPlaying(false);
@@ -1106,4 +1128,4 @@ function DawPlayer({ question, audioContextRef }) {
   );
 }
 
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(<AppShell QuizComponent={QuizApp} />);
