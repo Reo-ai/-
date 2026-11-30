@@ -20,6 +20,12 @@ type Choice = {
   changes: Partial<Record<StatKey, number>>;
 };
 
+type BattleSnapshot = {
+  selected: Choice | null; score: number; teacherHp: number; catHp: number;
+  catEntered: boolean; enemyIndex: number; enemyHp: number; lastHit: number;
+  stats: Record<StatKey, number>;
+};
+
 type Stage = {
   id: string;
   title: string;
@@ -457,6 +463,7 @@ function CompositionPage() {
     ear: 35,
     creativity: 35
   });
+  const battleHistory = useRef<Record<number, BattleSnapshot>>({});
   const finished = index >= allStages.length;
   const stage = allStages[Math.min(index, allStages.length - 1)];
   const enemy = enemies[enemyIndex % enemies.length];
@@ -489,23 +496,52 @@ function CompositionPage() {
     }
   }
 
-  function next() {
+  function snapshot(): BattleSnapshot {
+    return { selected, score, teacherHp, catHp, catEntered, enemyIndex, enemyHp, lastHit, stats };
+  }
+
+  function restore(targetIndex: number, saved: BattleSnapshot) {
+    setIndex(targetIndex);
+    setSelected(saved.selected);
+    setScore(saved.score);
+    setTeacherHp(saved.teacherHp);
+    setCatHp(saved.catHp);
+    setCatEntered(saved.catEntered);
+    setEnemyIndex(saved.enemyIndex);
+    setEnemyHp(saved.enemyHp);
+    setLastHit(saved.lastHit);
+    setStats(saved.stats);
+  }
+
+  function previous() {
+    if (index <= 0 || !battleHistory.current[index - 1]) return;
+    battleHistory.current[index] = snapshot();
+    restore(index - 1, battleHistory.current[index - 1]);
+  }
+
+  function next(enterCat = false) {
+    if (!selected || finished || gameOver) return;
+    battleHistory.current[index] = snapshot();
+    const saved = battleHistory.current[index + 1];
+    // Revisit the original result: never award points or apply damage twice.
+    if (saved) { restore(index + 1, saved); return; }
     if (enemyHp <= 0) {
       const nextEnemyIndex = enemyIndex + 1;
       setEnemyIndex(nextEnemyIndex);
       setEnemyHp(enemies[nextEnemyIndex % enemies.length].hp);
     }
+    if (enterCat) setCatEntered(true);
     setSelected(null);
     setLastHit(0);
     setIndex((current) => current + 1);
   }
 
   function enterCatAndNext() {
-    setCatEntered(true);
-    next();
+    next(true);
   }
 
   function restart() {
+    battleHistory.current = {};
     setIndex(0);
     setSelected(null);
     setScore(0);
@@ -546,6 +582,7 @@ function CompositionPage() {
           </p>
           <Stats stats={stats} />
           <div className="mt-5 flex flex-wrap gap-3">
+            <button className="rounded-lg border border-white/10 px-5 py-3 font-black text-stone-100 disabled:opacity-40" disabled={index === 0} onClick={previous} type="button">前の問題へ</button>
             <button className="rounded-lg bg-ember px-5 py-3 font-black text-white" onClick={restart} type="button">もう一度バトル</button>
             <button className="rounded-lg border border-white/10 bg-white/5 px-5 py-3 font-black text-stone-100" onClick={() => setCompositionMode("menu")} type="button">モード選択へ</button>
           </div>
@@ -562,6 +599,7 @@ function CompositionPage() {
           <h1 className="mt-2 text-3xl font-black text-stone-50">作曲クエスト完了</h1>
           <p className="mt-3 text-stone-300">{allStages.length}問中{score}問正解。作曲の判断ルールが増えました。</p>
           <Stats stats={stats} />
+          <button className="mt-5 mr-3 rounded-lg border border-white/10 px-5 py-3 font-black text-stone-100" onClick={previous} type="button">前の問題へ</button>
           <button className="mt-5 rounded-lg bg-ember px-5 py-3 font-black text-white" onClick={restart} type="button">
             もう一度プレイ
           </button>
@@ -638,9 +676,6 @@ function CompositionPage() {
                   <p className="mt-1 font-bold text-stone-50">{stage.rule}</p>
                   <p className="mt-2 text-sm leading-6 text-stone-300">{stage.explanation}</p>
                 </div>
-                <button className="mt-4 w-full rounded-lg bg-ember px-5 py-3 font-black text-white" onClick={teacherKnockedOut ? enterCatAndNext : next} type="button">
-                  {teacherKnockedOut ? "作曲ネコで戦う" : "次の問題へ"}
-                </button>
               </section>
             )}
             <div className="mt-4 grid gap-3">
@@ -658,6 +693,13 @@ function CompositionPage() {
                 );
               })}
             </div>
+            <nav aria-label="バトルの問題移動" className="mt-4 flex flex-wrap gap-3">
+              <button className="rounded-lg border border-white/10 bg-white/5 px-5 py-3 font-black text-stone-100 disabled:opacity-40" disabled={index === 0} onClick={previous} type="button">前の問題へ</button>
+              <button className="rounded-lg bg-ember px-5 py-3 font-black text-white disabled:opacity-40" disabled={!selected} onClick={teacherKnockedOut ? enterCatAndNext : () => next()} type="button">
+                {teacherKnockedOut ? "作曲ネコで次の問題へ" : index === allStages.length - 1 ? "結果を見る" : "次の問題へ"}
+              </button>
+            </nav>
+            {!selected && <p className="mt-2 text-xs text-stone-400">回答すると次の問題へ進めます。</p>}
             <Stats stats={stats} />
           </div>
         </div>
@@ -711,7 +753,7 @@ function CompositionModeMenu({
             <img className="quest-card-teacher" src={`${import.meta.env.BASE_URL}quest-assets/composition-teacher-cut.png`} alt="" />
             <img className="quest-card-cat" src={`${import.meta.env.BASE_URL}quest-assets/composition-cat-cut.png`} alt="" />
             <span className="quest-card-vs">VS</span>
-            <img className="quest-card-enemy" src={`${import.meta.env.BASE_URL}quest-assets/battle/slime.png`} alt="" />
+            <img className="quest-card-enemy" src={`${import.meta.env.BASE_URL}quest-assets/battle/slime-round.png`} alt="" />
             <span className="quest-card-note quest-card-note-right">♫</span>
           </span>
           <p className="text-xs font-black text-ember">MODE 01</p>
