@@ -16,7 +16,7 @@
 body {
   margin: 0;
   min-width: 320px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 button {
@@ -26,7 +26,7 @@ button {
 
 .app-shell {
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100svh;
   padding: clamp(16px, 3vw, 28px) clamp(16px, 4vw, 36px) 40px;
   background:
@@ -45,7 +45,8 @@ button {
   width: min(100%, 980px);
   min-width: 0;
   margin: 0 auto;
-  overflow-x: hidden;
+  /* Clip decorative artwork horizontally without creating a nested vertical scroller. */
+  overflow-x: clip;
   overflow-y: visible;
   border: 1px solid rgba(38, 39, 53, 0.11);
   border-radius: 28px;
