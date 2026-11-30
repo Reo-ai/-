@@ -10,6 +10,13 @@ export default function Quest({ active = true }: { active?: boolean }) {
 type StatKey = "melody" | "harmony" | "rhythm" | "ear" | "creativity";
 type EnemyType = "slime" | "ghost" | "dragon" | "metronome" | "shadow";
 type CompositionMode = "menu" | "battle" | "sugoroku";
+const enemySprites: Record<EnemyType, string> = {
+  slime: "slime-round.png",
+  ghost: "ghost-3d.png",
+  shadow: "shadow.png",
+  dragon: "dragon.png",
+  metronome: "metronome-3d.png"
+};
 type FighterKey = "teacher" | "cat";
 
 type Choice = {
@@ -1197,8 +1204,8 @@ function CompositionBattle({
       <div className={`composition-character composition-cat ${activeFighter === "cat" ? "composition-fighter-active" : "composition-fighter-bench"}`} aria-label="作曲ネコ">
         <img alt="" src={`${import.meta.env.BASE_URL}quest-assets/composition-cat-cut.png`} />
       </div>
-      <div className={`composition-enemy composition-enemy-${enemy.type}`} aria-label={enemy.name}>
-        <div className="composition-enemy-core" />
+      <div className={`composition-enemy composition-enemy-${enemy.type}`}>
+        <img className="composition-enemy-sprite" src={`${import.meta.env.BASE_URL}quest-assets/battle/${enemySprites[enemy.type]}`} alt={enemy.name} draggable={false} />
       </div>
       <div className="composition-attack-beam" />
       <div className="composition-enemy-name">
