@@ -1,9 +1,13 @@
-/* Existing quiz styles remain unchanged. Shell selectors are isolated. */
+/* Shared navigation; selectors stay isolated from both learning modes. */
 .composition-app > [role="tabpanel"][hidden] { display: none !important; }
 .composition-switcher { padding: 16px clamp(16px, 4vw, 36px) 0; background: #f7efe5; }
-.composition-tabs { display: flex; gap: 6px; width: min(100%, 980px); margin: 0 auto; padding: 5px; border: 1px solid #d9d2ca; border-radius: 14px; background: #eee8e0; }
+.composition-tabs { display: flex; gap: 6px; width: min(100%, 980px); margin: 0 auto; padding: 5px; border: 1px solid #ddd5cb; border-radius: 16px; background: #efe9e1; }
 .composition-tabs > button { flex: 1; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: #625c56; font: inherit; font-weight: 750; cursor: pointer; }
-.composition-tabs > button[aria-selected="true"] { color: #222129; background: #fffdf8; border-color: #dfd5c9; box-shadow: 0 2px 5px #3e332b12; }
+.composition-tabs > button[aria-selected="true"] { color: #292736; background: #fffdf8; border-color: #ded4c7; box-shadow: 0 2px 5px #3e332b0c; }
 .composition-tabs > button:focus-visible { outline: 3px solid #2268c4; outline-offset: 2px; }
 .composition-app > [role="tabpanel"]:focus-visible { outline: 3px solid #2268c4; outline-offset: -3px; }
 @media (max-width: 460px) { .composition-switcher { padding-top: 10px; } .composition-tabs > button { padding: 9px 6px; font-size: 14px; } }
+
+.composition-tabs > button { touch-action: manipulation; transition: background-color 120ms ease, color 120ms ease; }
+@media (hover: hover) { .composition-tabs > button[aria-selected="false"]:hover { background: #ffffff73; color: #302c34; } }
+@media (prefers-reduced-motion: reduce) { .composition-tabs > button { transition: none; } }

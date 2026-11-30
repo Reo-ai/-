@@ -28,7 +28,7 @@ button {
   width: 100%;
   overflow-x: hidden;
   min-height: 100svh;
-  padding: clamp(16px, 4vw, 36px);
+  padding: clamp(16px, 3vw, 28px) clamp(16px, 4vw, 36px) 40px;
   background:
     linear-gradient(135deg, rgba(255, 248, 239, 0.94), rgba(238, 247, 255, 0.9)),
     repeating-linear-gradient(
@@ -51,7 +51,7 @@ button {
   border-radius: 28px;
   padding: clamp(18px, 4vw, 34px);
   background: rgba(255, 253, 248, 0.88);
-  box-shadow: 0 24px 80px rgba(52, 44, 32, 0.16);
+  box-shadow: 0 12px 32px rgba(52, 44, 32, 0.08);
 }
 
 .quiz-stage::before {
@@ -60,7 +60,7 @@ button {
   inset: 95px -24px auto;
   height: 128px;
   background:
-    linear-gradient(rgba(29, 34, 51, 0.08) 2px, transparent 2px) 0 0 / 100% 24px,
+    linear-gradient(rgba(29, 34, 51, 0.035) 1px, transparent 2px) 0 0 / 100% 24px,
     linear-gradient(90deg, transparent 0 86%, rgba(217, 93, 74, 0.18) 86% 88%, transparent 88%);
   pointer-events: none;
 }
@@ -68,8 +68,7 @@ button {
 .ambient {
   position: absolute;
   border-radius: 999px;
-  filter: blur(6px);
-  opacity: 0.4;
+  opacity: 0.16;
   pointer-events: none;
 }
 
@@ -102,7 +101,7 @@ button {
   align-items: flex-start;
   justify-content: space-between;
   gap: 18px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .eyebrow,
@@ -113,21 +112,23 @@ button {
   font-weight: 800;
 }
 
-h1,
-h2 {
+.app-shell h1,
+.app-shell h2 {
   margin: 0;
   letter-spacing: 0;
 }
 
-h1 {
+.app-shell h1 {
   max-width: 680px;
-  font-size: clamp(1.55rem, 5vw, 3rem);
-  line-height: 1.12;
+  font-size: clamp(1.45rem, 3.7vw, 2.4rem);
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
-h2 {
-  font-size: clamp(1.35rem, 4.4vw, 2.4rem);
-  line-height: 1.2;
+.app-shell h2 {
+  font-size: clamp(1.28rem, 3vw, 1.85rem);
+  line-height: 1.45;
+  text-wrap: balance;
 }
 
 .progress-pill {
@@ -138,7 +139,7 @@ h2 {
   border: 1px solid rgba(34, 33, 41, 0.1);
   border-radius: 18px;
   background: #ffffff;
-  box-shadow: 0 10px 28px rgba(34, 33, 41, 0.08);
+  box-shadow: 0 3px 10px rgba(34, 33, 41, 0.04);
 }
 
 .progress-pill span {
@@ -175,7 +176,7 @@ h2 {
 .mode-switch button.active {
   background: #2d303f;
   color: #fffaf0;
-  box-shadow: 0 8px 20px rgba(35, 39, 54, 0.2);
+  box-shadow: 0 3px 8px rgba(35, 39, 54, 0.14);
 }
 
 .question-card {
@@ -190,7 +191,7 @@ h2 {
 }
 
 .question-card.is-correct {
-  animation: glow 700ms ease both;
+  border-color: rgba(45, 143, 132, 0.45);
 }
 
 .question-heading {
@@ -273,14 +274,12 @@ h2 {
     linear-gradient(180deg, rgba(255, 255, 255, 0.7), transparent),
     #ffd069;
   color: #24222a;
-  box-shadow: 0 9px 0 #d59737, 0 16px 28px rgba(98, 82, 48, 0.14);
+  box-shadow: 0 5px 0 #d59737, 0 8px 12px rgba(98, 82, 48, 0.1);
   cursor: pointer;
-  font-size: 1.18rem;
+  font-size: 1.38rem;
   font-weight: 950;
-  transition:
-    transform 120ms ease,
-    box-shadow 120ms ease,
-    filter 160ms ease;
+  touch-action: manipulation;
+  transition: transform 100ms ease;
 }
 
 .chord-button::before {
@@ -293,9 +292,8 @@ h2 {
 }
 
 .chord-button:active {
-  transform: translateY(6px);
-  box-shadow: 0 3px 0 #d59737, 0 10px 18px rgba(98, 82, 48, 0.14);
-  filter: brightness(1.07);
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #d59737, 0 4px 6px rgba(98, 82, 48, 0.1);
 }
 
 .chord-button:active::before {
@@ -332,7 +330,7 @@ h2 {
   border-color: #2d8f84;
   background: #d9fff4;
   color: #175950;
-  box-shadow: 0 8px 20px rgba(45, 143, 132, 0.14);
+  box-shadow: 0 3px 8px rgba(45, 143, 132, 0.1);
   transform: translateY(-1px);
 }
 
@@ -364,7 +362,7 @@ h2 {
   border: 0;
   background: #d95d4a;
   color: #fffaf0;
-  box-shadow: 0 10px 22px rgba(217, 93, 74, 0.26);
+  box-shadow: 0 4px 10px rgba(217, 93, 74, 0.18);
 }
 
 .secondary-action {
@@ -483,7 +481,7 @@ h2 {
   border-radius: 18px;
   background: #202431;
   color: #f7fbff;
-  box-shadow: 0 18px 36px rgba(20, 24, 34, 0.18);
+  box-shadow: 0 6px 18px rgba(20, 24, 34, 0.12);
 }
 
 .daw-header {
@@ -579,7 +577,7 @@ h2 {
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 .timeline::-webkit-scrollbar {
@@ -795,16 +793,23 @@ h2 {
   }
 
   .top-bar {
-    align-items: stretch;
-    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
   }
 
+  .top-bar > div:first-child { min-width: 0; flex: 1; }
   .progress-pill {
-    grid-template-columns: auto auto;
-    justify-content: center;
-    gap: 8px;
+    flex: 0 0 72px;
     min-width: 0;
+    padding: 10px 6px;
+    border-radius: 14px;
+    gap: 4px;
   }
+  .progress-pill strong { font-size: 0.95rem; }
+  .eyebrow { font-size: 0.7rem; line-height: 1.6; }
+  .app-shell h1 { font-size: 1.35rem; line-height: 1.5; }
+  .question-heading { margin-bottom: 18px; }
 
   .question-card {
     min-height: auto;
@@ -827,17 +832,18 @@ h2 {
 
   .button-row {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     position: static;
     padding-top: 0;
   }
+  .button-row .primary-action { grid-column: 1 / -1; }
 
   .primary-action,
   .secondary-action,
   .answer-action {
     width: 100%;
     min-width: 0;
-    box-shadow: 0 10px 22px rgba(34, 33, 41, 0.12);
+    box-shadow: 0 3px 8px rgba(34, 33, 41, 0.08);
   }
 
   .daw-header {
@@ -852,5 +858,29 @@ h2 {
 
   .timeline {
     padding: 12px;
+  }
+}
+
+/* Clear controls without layout-shifting hover effects. */
+.app-shell button { touch-action: manipulation; }
+.app-shell button:focus-visible { outline: 3px solid #2268c4; outline-offset: 4px; }
+.app-shell button:disabled { cursor: not-allowed; }
+.app-shell .answer-lane { align-content: flex-start; }
+.app-shell .answer-chip { font-size: 1rem; }
+.app-shell .result-box { line-height: 1.85; }
+.app-shell .daw-header p { line-height: 1.65; }
+.app-shell .playhead { contain: layout style; }
+@media (hover: hover) and (pointer: fine) {
+  .app-shell .chord-button:hover { background-color: #ffda83; }
+  .app-shell .primary-action:hover { background: #c94f3e; }
+  .app-shell .next-action:hover { background: #247c73; }
+  .app-shell .secondary-action:hover { background: #f7f8fa; }
+  .app-shell .answer-action:hover { background: #ffedb4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *, .app-shell *::before, .app-shell *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

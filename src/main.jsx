@@ -2,13 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 import AppShell from "./AppShell.jsx";
+import { getQuizAudio, releaseQuizAudio, pianoTone, isQuizAudioStopped } from "./quizAudio.js";
 
 const QuizActivityContext = React.createContext(true);
-function releaseQuizAudio(ref) {
-  const context = ref.current;
-  ref.current = null;
-  if (context && context.state !== "closed") context.close().catch(() => {});
-}
 
 const QUESTION_DATA = [
   {
@@ -414,53 +410,9 @@ function fitNoteToPianoRoll(note) {
   return candidates.find((candidate) => PITCH_ROWS.includes(candidate)) || "C5";
 }
 
-function getAudioContext(audioContextRef) {
-  const AudioContext = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContext) return null;
-
-  if (!audioContextRef.current) {
-    audioContextRef.current = new AudioContext();
-  }
-
-  const context = audioContextRef.current;
-  if (context.state === "suspended") {
-    context.resume();
-  }
-
-  return context;
-}
-
+function getAudioContext(audioContextRef) { return getQuizAudio(audioContextRef); }
 function playPianoToneAt(context, note, startTime, duration = 0.8, volume = 0.12) {
-  const frequency = noteToFrequency(note);
-  const output = context.createGain();
-  const filter = context.createBiquadFilter();
-
-  filter.type = "lowpass";
-  filter.frequency.setValueAtTime(5200, startTime);
-  filter.frequency.exponentialRampToValueAtTime(1700, startTime + duration);
-  output.gain.setValueAtTime(0.0001, startTime);
-  output.gain.exponentialRampToValueAtTime(volume, startTime + 0.008);
-  output.gain.exponentialRampToValueAtTime(Math.max(0.0001, volume * 0.34), startTime + 0.12);
-  output.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-  filter.connect(output);
-  output.connect(context.destination);
-
-  [
-    { ratio: 1, gain: 1, type: "triangle" },
-    { ratio: 2.01, gain: 0.28, type: "sine" },
-    { ratio: 3.01, gain: 0.13, type: "sine" },
-  ].forEach((partial) => {
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    oscillator.type = partial.type;
-    oscillator.frequency.setValueAtTime(frequency * partial.ratio, startTime);
-    oscillator.detune.setValueAtTime((Math.random() - 0.5) * 6, startTime);
-    gain.gain.setValueAtTime(partial.gain, startTime);
-    oscillator.connect(gain);
-    gain.connect(filter);
-    oscillator.start(startTime);
-    oscillator.stop(startTime + duration + 0.04);
-  });
+  pianoTone(context, noteToFrequency(note), startTime, duration, volume);
 }
 
 function playChordAt(context, chord, startTime, duration = 1.15, volume = 0.12) {
@@ -480,6 +432,7 @@ function playChordAt(context, chord, startTime, duration = 1.15, volume = 0.12) 
 }
 
 function playChord(audioContextRef, chord) {
+  releaseQuizAudio(audioContextRef);
   const context = getAudioContext(audioContextRef);
   if (!context) return;
   playChordAt(context, chord, context.currentTime, 1.2, 0.18);
@@ -961,7 +914,8 @@ function DawPlayer({ question, audioContextRef }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackLabel, setPlaybackLabel] = useState("再生");
   const [playhead, setPlayhead] = useState(-1);
-  const timerRef = useRef([]);
+  const animationRef = useRef(0);
+  const playheadRef = useRef(null);
   const timelineRef = useRef(null);
   const stepsPerChord = 4;
   const stepDuration = 30 / question.bpm;
@@ -969,25 +923,11 @@ function DawPlayer({ question, audioContextRef }) {
 
   useEffect(
     () => () => {
-      timerRef.current.forEach((timerId) => window.clearTimeout(timerId));
-      timerRef.current = [];
+      cancelAnimationFrame(animationRef.current);
       releaseQuizAudio(audioContextRef);
     },
     [],
   );
-
-  useEffect(() => {
-    const timeline = timelineRef.current;
-    if (!timeline || playhead < 0) return;
-    const maxScroll = timeline.scrollWidth - timeline.clientWidth;
-    if (maxScroll <= 0) return;
-    const target =
-      (timeline.scrollWidth * playhead) / totalSteps - timeline.clientWidth * 0.38;
-    timeline.scrollTo({
-      left: Math.max(0, Math.min(maxScroll, target)),
-      behavior: "smooth",
-    });
-  }, [playhead, totalSteps]);
 
   useEffect(() => {
     if (!active) stopDemo();
@@ -995,8 +935,7 @@ function DawPlayer({ question, audioContextRef }) {
 
   function stopDemo() {
     releaseQuizAudio(audioContextRef);
-    timerRef.current.forEach((timerId) => window.clearTimeout(timerId));
-    timerRef.current = [];
+    cancelAnimationFrame(animationRef.current);
     setIsPlaying(false);
     setPlaybackLabel("再生");
     setPlayhead(-1);
@@ -1032,21 +971,39 @@ function DawPlayer({ question, audioContextRef }) {
 
     setIsPlaying(true);
     setPlaybackLabel(kind === "chords" ? "コードだけ再生中" : "再生中");
-    timelineRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    for (let step = 0; step < totalSteps; step += 1) {
-      const timerId = window.setTimeout(() => {
-        setPlayhead(step);
-      }, step * stepDuration * 1000);
-      timerRef.current.push(timerId);
+    setPlayhead(0);
+    const timeline = timelineRef.current;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    timeline?.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+    let lastStep = -1;
+    let lastScroll = 0;
+    function frame() {
+      if (isQuizAudioStopped(context)) {
+        cancelAnimationFrame(animationRef.current);
+        setIsPlaying(false); setPlaybackLabel('再生'); setPlayhead(-1);
+        return;
+      }
+      const elapsed = Math.max(0, context.currentTime - startAt);
+      const position = Math.min(totalSteps, elapsed / stepDuration);
+      if (elapsed >= totalSteps * stepDuration + 0.22) { stopDemo(); return; }
+      const step = Math.min(totalSteps - 1, Math.floor(position));
+      if (step !== lastStep) { lastStep = step; setPlayhead(step); }
+      playheadRef.current?.style.setProperty('--playhead', String(reduced ? step : position));
+      // Scroll only when the cursor leaves the readable viewport, not every note.
+      if (timeline && elapsed - lastScroll > 0.2) {
+        lastScroll = elapsed;
+        const grid = timeline.querySelector('.note-grid');
+        if (grid) {
+          const x = grid.getBoundingClientRect().left - timeline.getBoundingClientRect().left + timeline.scrollLeft + grid.scrollWidth * position / totalSteps;
+          if (x > timeline.scrollLeft + timeline.clientWidth * 0.85 || x < timeline.scrollLeft) {
+            timeline.scrollLeft = Math.max(0, x - timeline.clientWidth * 0.25);
+            lastScroll = elapsed;
+          }
+        }
+      }
+      animationRef.current = requestAnimationFrame(frame);
     }
-
-    timerRef.current.push(
-      window.setTimeout(() => {
-        setIsPlaying(false);
-        setPlaybackLabel("再生");
-        setPlayhead(-1);
-      }, totalSteps * stepDuration * 1000 + 260),
-    );
+    animationRef.current = requestAnimationFrame(frame);
   }
 
   return (
@@ -1119,7 +1076,7 @@ function DawPlayer({ question, audioContextRef }) {
               </div>
             ))}
             {playhead >= 0 && (
-              <span className="playhead" style={{ "--playhead": playhead }} />
+              <span className="playhead" ref={playheadRef} style={{ "--playhead": 0 }} />
             )}
           </div>
         </div>
