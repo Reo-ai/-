@@ -705,10 +705,19 @@ function CompositionModeMenu({
       </section>
 
       <section className="mt-4 grid gap-4 lg:grid-cols-[1fr_1fr]">
-        <button className="rounded-lg border border-ember/35 bg-ember/10 p-5 text-left shadow-glow transition hover:border-ember active:scale-[0.99]" onClick={startBattle} type="button">
+        <button className="quest-battle-card rounded-lg border border-ember/35 bg-ember/10 p-5 text-left shadow-glow transition hover:border-ember active:scale-[0.99]" onClick={startBattle} type="button">
+          <span className="quest-card-art" aria-hidden="true">
+            <span className="quest-card-note">♪</span>
+            <img className="quest-card-teacher" src={`${import.meta.env.BASE_URL}quest-assets/composition-teacher-cut.png`} alt="" />
+            <img className="quest-card-cat" src={`${import.meta.env.BASE_URL}quest-assets/composition-cat-cut.png`} alt="" />
+            <span className="quest-card-vs">VS</span>
+            <img className="quest-card-enemy" src={`${import.meta.env.BASE_URL}quest-assets/battle/slime.png`} alt="" />
+            <span className="quest-card-note quest-card-note-right">♫</span>
+          </span>
           <p className="text-xs font-black text-ember">MODE 01</p>
           <h2 className="mt-2 text-2xl font-black text-stone-50">作曲バトル</h2>
           <p className="mt-2 text-sm font-bold leading-6 text-stone-300">問題に答えて敵へ攻撃。先生が力尽きたら、作曲ネコが前線に出る。</p>
+          <span className="quest-card-start">バトルを始める <span aria-hidden="true">→</span></span>
         </button>
         <div className="rounded-lg border border-signal/30 bg-signal/10 p-5 shadow-glow">
           <p className="text-xs font-black text-signal">MODE 02</p>

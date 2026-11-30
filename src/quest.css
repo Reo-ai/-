@@ -24,3 +24,19 @@
 @media(min-width:1024px){.quest-app .quest-mini-mobile-only{display:none}.quest-app .quest-mini-panel{width:210px}}
 @media(max-width:639px){.quest-app main:has(.quest-mini-panel:not(.is-collapsed)){padding-bottom:255px}.quest-app .quest-mini-panel{width:176px}.quest-app .quest-mini-fighter img{height:48px;width:54px}}
 @media(prefers-reduced-motion:reduce){.quest-app .quest-sugoroku-mini.is-rolling .quest-mini-fighter img{animation:none}}
+
+/* Mode-selection battle illustration */
+.quest-app .quest-battle-card{display:flex;flex-direction:column;justify-content:center;gap:0;overflow:hidden}
+.quest-app .quest-card-art{display:block;position:relative;width:100%;height:340px;margin-bottom:28px;border-radius:18px;background:radial-gradient(ellipse at 25% 75%,#58d7bf25,transparent 58%),radial-gradient(ellipse at 85% 40%,#ff654025,transparent 55%);isolation:isolate}
+.quest-app .quest-card-art:after{content:'';position:absolute;left:5%;right:5%;bottom:12%;height:8%;border-radius:50%;background:#0005;filter:blur(9px);z-index:-1}
+.quest-app .quest-card-art img{position:absolute;object-fit:contain;filter:drop-shadow(0 10px 12px #0008)}
+.quest-app .quest-card-teacher{left:0;bottom:10%;width:47%;height:84%}
+.quest-app .quest-card-cat{left:20%;bottom:0;width:31%;height:40%}
+.quest-app .quest-card-enemy{right:0;bottom:12%;width:38%;height:55%}
+.quest-app .quest-card-vs{position:absolute;left:51%;top:40%;color:#ffd56a;font-size:clamp(23px,3vw,38px);font-weight:950;transform:rotate(-9deg);text-shadow:0 3px 0 #85361e}
+.quest-app .quest-card-note{position:absolute;left:6%;top:2%;font-size:42px;color:#6bdbc3;transform:rotate(-12deg)}
+.quest-app .quest-card-note-right{left:auto;right:6%;top:8%;color:#ffd56a;transform:rotate(10deg)}
+.quest-app .quest-card-start{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding:14px 20px;border-radius:10px;background:#ff8860;color:#241410;font-size:16px;font-weight:900}
+.quest-app .quest-battle-card:hover .quest-card-start{background:#ffa17f}
+.quest-app .quest-battle-card:focus-visible{outline:3px solid #ffd56a;outline-offset:4px}
+@media(max-width:639px){.quest-app .quest-card-art{height:240px;margin-bottom:18px}.quest-app .quest-card-start{margin-top:18px}}
