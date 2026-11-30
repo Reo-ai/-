@@ -1,0 +1,265 @@
+/* Optional quiz themes. Classic and Quest retain their existing presentation. */
+.composition-app[data-quiz-theme="light"] {
+  --qt-bg: #fff;
+  --qt-ink: #17233a;
+  --qt-muted: #5d6b7e;
+  --qt-line: #dce2ea;
+  --qt-soft: #f3f5f8;
+  --qt-accent: #ffe146;
+  --qt-accent-ink: #17233a;
+  --qt-key: #ffe146;
+  --qt-key-edge: #c5a91c;
+  --qt-primary: #17233a;
+  --qt-primary-ink: #fff;
+  --qt-focus: #2369ce;
+}
+.composition-app[data-quiz-theme="dark"] {
+  --qt-bg: #111b2b;
+  --qt-ink: #edf2fa;
+  --qt-muted: #acb9cc;
+  --qt-line: #3a4960;
+  --qt-soft: #1d2a40;
+  --qt-accent: #c8f66b;
+  --qt-accent-ink: #15261f;
+  --qt-key: #263750;
+  --qt-key-edge: #455a78;
+  --qt-primary: #c8f66b;
+  --qt-primary-ink: #15261f;
+  --qt-focus: #c8f66b;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .composition-switcher {
+  background: var(--qt-bg);
+  padding-top: 12px;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .composition-tabs {
+  max-width: 860px;
+  padding: 0;
+  gap: 20px;
+  border: 0;
+  border-bottom: 1px solid var(--qt-line);
+  border-radius: 0;
+  background: transparent;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .composition-tabs > button {
+  flex: 0 1 auto;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 12px 4px;
+  background: transparent;
+  color: var(--qt-muted);
+  font-size: 14px;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .composition-tabs > button[aria-selected="true"] {
+  border-bottom-color: var(--qt-primary);
+  color: var(--qt-ink);
+  background: transparent;
+  box-shadow: none;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell {
+  color: var(--qt-ink);
+  background: var(--qt-bg);
+  padding: 26px 28px 48px;
+  overflow-x: clip;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .quiz-stage {
+  width: min(100%, 860px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  min-height: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell :is(.ambient, .sparkle-field),
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .quiz-stage::before {
+  display: none;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .top-bar {
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .eyebrow {
+  color: var(--qt-muted);
+  font-size: 11px;
+  letter-spacing: .08em;
+  margin-bottom: 5px;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell h1 {
+  color: var(--qt-ink);
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.35;
+  letter-spacing: -.035em;
+  text-wrap: initial;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .progress-pill {
+  min-width: 76px;
+  flex: 0 0 auto;
+  padding: 0 0 0 16px;
+  border: 0;
+  border-left: 1px solid var(--qt-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 5px;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .progress-pill span { color: var(--qt-muted); font-size: 11px; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .progress-pill strong { color: var(--qt-ink); font-size: 16px; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .mode-switch {
+  display: flex;
+  gap: 24px;
+  padding: 0;
+  margin-bottom: 26px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--qt-line);
+  border-radius: 0;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .mode-switch button {
+  padding: 0 2px;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--qt-muted);
+  font-size: 13px;
+  box-shadow: none;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .mode-switch button.active {
+  color: var(--qt-ink);
+  border-bottom-color: var(--qt-primary);
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .question-card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  min-height: 0;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .question-heading { margin-bottom: 16px; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .mode-label { color: var(--qt-muted); font-size: 11px; margin-bottom: 8px; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell h2 { color: var(--qt-ink); font-size: clamp(23px, 3.3vw, 32px); line-height: 1.45; letter-spacing: -.035em; text-wrap: initial; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .guide-panel {
+  padding: 0;
+  margin: 0 0 20px;
+  border: 0;
+  border-radius: 0;
+  gap: 6px 14px;
+  background: transparent;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .guide-panel span {
+  display: inline;
+  min-height: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--qt-muted);
+  font-size: 12px;
+  line-height: 1.75;
+  font-weight: 600;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .answer-lane {
+  border: 1px dashed var(--qt-line);
+  border-radius: 8px;
+  background: var(--qt-soft);
+  min-height: 64px;
+  padding: 10px;
+  gap: 7px;
+  margin-bottom: 20px;
+  align-items: center;
+  align-content: center;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .answer-lane .placeholder { color: var(--qt-muted); font-size: 12px; font-weight: 500; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .answer-chip {
+  background: var(--qt-primary);
+  color: var(--qt-primary-ink);
+  padding: 0 28px 0 13px;
+  border-radius: 6px;
+  font-size: 18px;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .answer-chip::after { right: 10px; color: inherit; opacity: .8; font-size: 14px; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .chord-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .chord-button {
+  min-height: 64px;
+  border: 1px solid var(--qt-key-edge);
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  background: var(--qt-key);
+  color: var(--qt-ink);
+  box-shadow: none;
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -.04em;
+  padding: 4px;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .chord-button::before { display: none; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .chord-button:active { transform: translateY(2px); box-shadow: none; background: var(--qt-accent); color: var(--qt-accent-ink); }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .feature-tag {
+  border: 1px solid var(--qt-line);
+  border-radius: 8px;
+  padding: 10px 8px;
+  color: var(--qt-ink);
+  background: var(--qt-soft);
+  font-size: 14px;
+  box-shadow: none;
+  transform: none;
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .feature-tag.selected { color: var(--qt-accent-ink); background: var(--qt-accent); border-color: var(--qt-accent); }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .action-zone { margin-top: 24px; gap: 18px; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell :is(.primary-action, .secondary-action, .answer-action, .next-action) { border-radius: 8px; box-shadow: none; min-height: 48px; padding: 12px 16px; font-size: 14px; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell :is(.primary-action, .next-action) { background: var(--qt-primary); color: var(--qt-primary-ink); }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell :is(.secondary-action, .answer-action) { background: var(--qt-bg); color: var(--qt-ink); border: 1px solid var(--qt-line); }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell button:focus-visible { outline: 3px solid var(--qt-focus); outline-offset: 3px; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .result-box { border-radius: 8px; padding: 20px; font-size: 14px; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .result-box strong { font-size: 18px; }
+.composition-app[data-quiz-theme="dark"] .app-shell .result-box.correct { background: #19382f; color: #d9f5e4; border-color: #46745e; }
+.composition-app[data-quiz-theme="dark"] .app-shell .result-box.wrong { background: #3f2929; color: #ffe0d8; border-color: #88544e; }
+.composition-app[data-quiz-theme="dark"] .app-shell .insight-label { color: #d9f5e4; background: #2a5747; }
+.composition-app[data-quiz-theme="dark"] .app-shell .hint-label { color: #ffe0d8; background: #623c36; }
+.composition-app[data-quiz-theme="dark"] .app-shell .feature-summary span { color: #d9f5e4; background: #254e3e; border-color: #56816d; }
+/* The piano view retains its high-contrast dark grid in both themes. */
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .daw-panel { border-radius: 10px; box-shadow: none; border-color: #40516b; background: #152034; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .daw-header { background: #1c2b42; gap: 18px; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell :is(.play-demo, .chord-demo) { box-shadow: none; border-radius: 7px; padding: 10px; }
+.composition-app[data-quiz-theme="dark"] .app-shell :is(.play-demo, .chord-demo, .note-block) { background: #c8f66b; color: #15261f; box-shadow: none; }
+.composition-app[data-quiz-theme="dark"] .app-shell .chord-region.active { background: #c8f66b; color: #15261f; }
+.composition-app[data-quiz-theme="dark"] .app-shell :is(.daw-kicker, .daw-header .bpm-line, .daw-header .reference-line) { color: #d0f78c; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .complete-panel { min-height: 380px; padding: 32px 0; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .complete-panel p { color: var(--qt-muted); }
+.composition-app[data-quiz-theme="dark"] .app-shell .cleared-label { background: #c8f66b; color: #15261f !important; }
+@media (hover: hover) and (pointer: fine) {
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .chord-button:hover { background: var(--qt-accent); color: var(--qt-accent-ink); }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell :is(.primary-action, .next-action):hover { background: var(--qt-primary); opacity: .9; }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell :is(.secondary-action, .answer-action):hover { background: var(--qt-soft); }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .composition-tabs > button[aria-selected="false"]:hover { color: var(--qt-ink); background: var(--qt-soft); }
+}
+@media (max-width: 640px) {
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell { padding: 22px 20px 40px; }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .top-bar { gap: 12px; }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .progress-pill { min-width: 64px; padding-left: 12px; }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .chord-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .chord-button { min-height: 52px; font-size: 20px; }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .result-box { padding: 16px; }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .play-controls { flex: 0 0 auto; grid-template-columns: 1fr 1fr; }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell :is(.play-demo, .chord-demo) { min-width: 0; font-size: 12px; }
+}
+@media (max-width: 350px) {
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell { padding-left: 14px; padding-right: 14px; }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .chord-button { font-size: 18px; }
+}
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .quiz-theme-picker { max-width: 860px; color: var(--qt-muted); }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .quiz-theme-picker button { border-color: var(--qt-line); }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .quiz-theme-picker button[aria-pressed="true"] { background: var(--qt-primary); color: var(--qt-primary-ink); border-color: var(--qt-primary); }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .quiz-theme-picker button:focus-visible { outline-color: var(--qt-focus); }
+/* Keep the longest chord label inside its key at every viewport width. */
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .chord-button { container-type: inline-size; }
+.composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell .chord-button > span { font-size: min(22px, 22cqi); white-space: nowrap; }
