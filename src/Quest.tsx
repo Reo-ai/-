@@ -478,6 +478,12 @@ function CompositionPage() {
   const enemyDefeated = selected && enemyHp <= 0;
   const teacherKnockedOut = Boolean(selected && !selected.correct && teacherHp <= 0 && !catEntered);
   const gameOver = catHp <= 0;
+  const beforeAnswer = battleHistory.current[index - 1];
+  const receivedDamage = selected && !selected.correct
+    ? Math.max(0, activeFighter === "teacher"
+      ? (beforeAnswer?.teacherHp ?? 100) - teacherHp
+      : (beforeAnswer?.catHp ?? 100) - catHp)
+    : 0;
 
   function choose(choice: Choice) {
     if (selected) return;
@@ -667,9 +673,9 @@ function CompositionPage() {
             <p className="mt-4 rounded-lg border border-white/10 bg-white/[0.04] p-4 text-lg font-black leading-8 text-stone-50">{stage.question}</p>
             {selected && (
               <section aria-live="polite" className={`mt-4 rounded-lg border p-4 shadow-glow ${selected.correct ? "border-signal/45 bg-signal/10" : "border-ember/45 bg-ember/10"}`}>
-                <p className={`text-xs font-black ${selected.correct ? "text-signal" : "text-ember"}`}>{enemyDefeated ? "撃破！いい耳！" : selected.correct ? "命中！あと少し！" : "惜しい！敵が踏みとどまった"}</p>
+                <p className={`text-xs font-black ${selected.correct ? "text-signal" : "text-ember"}`}>{enemyDefeated ? "撃破！いい耳！" : selected.correct ? "命中！あと少し！" : "敵の反撃！"}</p>
                 <p className="mt-2 leading-7 text-stone-200">
-                  {selected.result} {selected.correct ? `${enemy.name}に${lastHit}ダメージ。` : "不正解なので攻撃できなかった。"}
+                  {selected.result} {selected.correct ? `${enemy.name}に${lastHit}ダメージ。` : `${enemy.name}の反撃で、${fighterLabels[activeFighter]}が${receivedDamage}ダメージを受けた。`}
                   {teacherKnockedOut ? " 作曲先生が力尽きてしまった。ここからは作曲ネコが前に出る。" : ""}
                 </p>
                 {teacherKnockedOut && (
