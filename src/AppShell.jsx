@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import Quest from "./Quest";
 import "./shell.css";
 import "./quizThemes.css";
+import "./quizPolish.css";
 
 const themes = [{id:"classic",label:"クラシック"},{id:"light",label:"ライト"},{id:"dark",label:"ダーク"}];
 const themeKey = "chord-quiz-theme";

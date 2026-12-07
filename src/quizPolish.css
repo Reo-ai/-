@@ -1,0 +1,199 @@
+/* 2026-12-08 見た目の改良（クラシック＝A整える／ライト＝D／ダーク＝E）
+   ・コードの鍵を小さく（スマホ5列・高さ44px）し、根音ごとの色で塗る
+   ・答え欄と判定ボタンを画面の下に固定して、押した答えがいつも見えるようにする
+   ・背景に色を入れる */
+
+/* ---------- 3テーマ共通 ---------- */
+.composition-app[data-quiz-theme] .app-shell .action-zone { display: contents; }
+.composition-app[data-quiz-theme] .app-shell .action-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 10px 0 12px;
+}
+.composition-app[data-quiz-theme] .app-shell .action-dock .answer-lane {
+  min-height: 54px;
+  margin: 0;
+  padding: 7px 10px;
+  gap: 6px;
+  align-content: center;
+}
+.composition-app[data-quiz-theme] .app-shell .action-dock .answer-lane .placeholder { font-size: 15px; font-weight: 800; }
+.composition-app[data-quiz-theme] .app-shell .answer-chip {
+  min-height: 38px;
+  padding: 0 30px 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--root, #ffd069);
+  color: #1f1d24;
+  box-shadow: 0 2px 0 var(--root-edge, #d59737);
+  font-size: 17px;
+  font-weight: 900;
+}
+.composition-app[data-quiz-theme] .app-shell .answer-chip::after { right: 11px; color: #1f1d24; opacity: .55; }
+.composition-app[data-quiz-theme] .app-shell .action-dock .button-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.1fr .9fr;
+  gap: 8px;
+}
+.composition-app[data-quiz-theme] .app-shell .action-dock .button-row > button {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 4px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.composition-app[data-quiz-theme] .app-shell .action-dock .button-row .primary-action { grid-column: auto; font-size: 17px; }
+.composition-app[data-quiz-theme] .app-shell .result-box { margin-top: 12px; }
+
+.composition-app[data-quiz-theme] .app-shell .chord-grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+.composition-app[data-quiz-theme] .app-shell .chord-button {
+  container-type: inline-size;
+  min-height: 54px;
+  padding: 2px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--root);
+  color: #1f1d24;
+  box-shadow: 0 4px 0 var(--root-edge);
+  letter-spacing: -.02em;
+}
+.composition-app[data-quiz-theme] .app-shell .chord-button > span {
+  font-size: min(21px, 26cqi);
+  font-weight: 950;
+  white-space: nowrap;
+}
+.composition-app[data-quiz-theme] .app-shell .chord-button:active {
+  transform: translateY(3px);
+  background: var(--root);
+  color: #1f1d24;
+  box-shadow: 0 1px 0 var(--root-edge);
+  filter: brightness(1.06);
+}
+@media (hover: hover) and (pointer: fine) {
+  .composition-app[data-quiz-theme] .app-shell .chord-button:hover { background: var(--root); color: #1f1d24; filter: brightness(1.07); }
+}
+
+.composition-app[data-quiz-theme] .app-shell .guide-panel span { text-wrap: balance; }
+
+.composition-app[data-quiz-theme] .app-shell .progress-track {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgba(34, 33, 41, .1);
+}
+.composition-app[data-quiz-theme] .app-shell .progress-track i { display: block; height: 100%; border-radius: inherit; background: #d95d4a; }
+
+/* 名前の長さで字の大きさを変え、Bm7b5 なども鍵に収める（鍵の幅に合わせて自動で決まる） */
+.composition-app[data-quiz-theme] .app-shell .chord-button > span { font-size: min(22px, 34cqi); }
+.composition-app[data-quiz-theme] .app-shell .chord-button[data-len="4"] > span { font-size: min(20px, 26cqi); }
+.composition-app[data-quiz-theme] .app-shell .chord-button[data-len="5"] > span { font-size: min(19px, 21.5cqi); letter-spacing: -.04em; }
+
+@media (max-width: 960px) {
+  .composition-app[data-quiz-theme] .app-shell .chord-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .composition-app[data-quiz-theme] .app-shell .chord-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .composition-app[data-quiz-theme] .app-shell .chord-button { min-height: 44px; padding: 0; border-radius: 10px; box-shadow: 0 3px 0 var(--root-edge); }
+  .composition-app[data-quiz-theme="classic"] .app-shell .quiz-stage { padding: 14px 10px; }
+  .composition-app[data-quiz-theme="classic"] .app-shell .question-card { padding: 16px 10px; }
+  .composition-app[data-quiz-theme="classic"] .app-shell .action-dock { margin-inline: -10px; padding-inline: 10px; }
+  .composition-app[data-quiz-theme="classic"] .app-shell .top-bar,
+  .composition-app[data-quiz-theme="classic"] .app-shell .mode-switch { margin-inline: 4px; }
+  .composition-app:is([data-quiz-theme="light"], [data-quiz-theme="dark"]) .app-shell { padding-inline: 14px; }
+}
+
+/* ---------- クラシック（A 整える） ---------- */
+.composition-app[data-quiz-theme="classic"] .composition-switcher { background: #ffeedd; }
+.composition-app[data-quiz-theme="classic"] .app-shell {
+  background:
+    radial-gradient(circle at 100% 120px, #ffc2ae 0 120px, transparent 121px),
+    radial-gradient(circle at 0 560px, #a8e6d4 0 110px, transparent 111px),
+    radial-gradient(circle at 100% 980px, #bed4ff 0 120px, transparent 121px),
+    radial-gradient(circle at 0 1400px, #ffe48a 0 130px, transparent 131px),
+    linear-gradient(170deg, #ffeedd, #ffeaf3 50%, #e6f2ff);
+}
+.composition-app[data-quiz-theme="classic"] .app-shell :is(.ambient, .sparkle-field::before, .sparkle-field::after),
+.composition-app[data-quiz-theme="classic"] .app-shell .quiz-stage::before { display: none; }
+.composition-app[data-quiz-theme="classic"] .app-shell .quiz-stage { background: rgba(255, 253, 248, .62); }
+.composition-app[data-quiz-theme="classic"] .app-shell .question-card { background: rgba(255, 255, 255, .8); }
+.composition-app[data-quiz-theme="classic"] .app-shell .guide-panel { border: 0; background: #fff3d6; }
+.composition-app[data-quiz-theme="classic"] .app-shell .guide-panel span { background: #fff; color: #6b4a14; }
+.composition-app[data-quiz-theme="classic"] .app-shell .action-dock {
+  margin-inline: -12px;
+  padding: 10px 12px 12px;
+  border-radius: 18px 18px 0 0;
+  background: rgba(255, 252, 246, .95);
+  box-shadow: 0 -6px 16px rgba(52, 44, 32, .08);
+}
+.composition-app[data-quiz-theme="classic"] .app-shell .action-dock .answer-lane { border: 2px dashed #e2d3b9; background: #fbf3e4; }
+
+/* ---------- ライト（D） ---------- */
+.composition-app[data-quiz-theme="light"] .composition-switcher {
+  background:
+    linear-gradient(90deg, #ff8a7a, #ffb057, #ffd84f, #9be06b, #5ccdb8, #6fb4ff, #b996ff) top / 100% 6px no-repeat,
+    #fff;
+  padding-top: 16px;
+}
+.composition-app[data-quiz-theme="light"] .app-shell {
+  background:
+    radial-gradient(circle at 100% 260px, #ffe0ea 0 110px, transparent 111px),
+    radial-gradient(circle at 0 780px, #d8f4e9 0 120px, transparent 121px),
+    radial-gradient(circle at 100% 1300px, #e2ecff 0 110px, transparent 111px),
+    #fff;
+}
+.composition-app[data-quiz-theme="light"] .app-shell .guide-panel span {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #f3f4f8;
+  color: #3b4150;
+  font-size: 14px;
+  font-weight: 800;
+}
+.composition-app[data-quiz-theme="light"] .app-shell .progress-track i { background: #17233a; }
+.composition-app[data-quiz-theme="light"] .app-shell .action-dock { background: rgba(255, 255, 255, .95); border-top: 1px solid #eceef2; }
+.composition-app[data-quiz-theme="light"] .app-shell .action-dock .answer-lane { background: #f6f7fa; }
+
+/* ---------- ダーク（E） ---------- */
+.composition-app[data-quiz-theme="dark"] .app-shell {
+  background:
+    radial-gradient(circle at 100% 140px, #3b2a6b 0 150px, transparent 151px),
+    radial-gradient(circle at 0 760px, #103f46 0 140px, transparent 141px),
+    radial-gradient(circle at 100% 1300px, #2a2f63 0 130px, transparent 131px),
+    #111b2b;
+}
+.composition-app[data-quiz-theme="dark"] .app-shell .chord-button {
+  background: color-mix(in srgb, var(--root) 28%, #1c2436);
+  border: 2px solid var(--root);
+  color: #fff;
+  box-shadow: none;
+}
+.composition-app[data-quiz-theme="dark"] .app-shell .chord-button:active { background: color-mix(in srgb, var(--root) 50%, #1c2436); color: #fff; box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .composition-app[data-quiz-theme="dark"] .app-shell .chord-button:hover { background: color-mix(in srgb, var(--root) 42%, #1c2436); color: #fff; filter: none; }
+}
+.composition-app[data-quiz-theme="dark"] .app-shell .answer-chip { color: #111b2b; box-shadow: none; }
+.composition-app[data-quiz-theme="dark"] .app-shell .answer-chip::after { color: #111b2b; }
+.composition-app[data-quiz-theme="dark"] .app-shell .guide-panel span {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #222b3f;
+  color: #d6dbe6;
+  font-size: 14px;
+  font-weight: 800;
+}
+.composition-app[data-quiz-theme="dark"] .app-shell .progress-track { background: #2a3348; }
+.composition-app[data-quiz-theme="dark"] .app-shell .progress-track i { background: #c8f66b; }
+.composition-app[data-quiz-theme="dark"] .app-shell .action-dock { background: rgba(17, 27, 43, .95); border-top: 1px solid #2a3348; }

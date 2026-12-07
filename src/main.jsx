@@ -345,6 +345,22 @@ const QUESTIONS = QUESTION_DATA.map((question, index) => ({
   })(),
 }));
 
+// 根音（音名）ごとの色。同じ音から始まるコードを同じ色にして探しやすくする
+const ROOT_COLORS = {
+  C: ["#ff8a7a", "#d65a4a"],
+  D: ["#ffb057", "#d07f22"],
+  E: ["#ffd84f", "#c9a21a"],
+  F: ["#9be06b", "#5fa83a"],
+  G: ["#5ccdb8", "#2f9a86"],
+  A: ["#6fb4ff", "#3a80cf"],
+  B: ["#b996ff", "#8563d1"],
+};
+
+function rootStyle(chord) {
+  const [base, edge] = ROOT_COLORS[chord[0]] ?? ROOT_COLORS.C;
+  return { "--root": base, "--root-edge": edge };
+}
+
 const CHORD_POOL = Array.from(
   new Set([
     ...QUESTIONS.flatMap((question) => question.answer),
@@ -617,6 +633,9 @@ export function QuizApp({ active = true, theme = "classic" }) {
           <div className="progress-pill">
             <span>問題</span>
             <strong>{progressLabel}</strong>
+            <span className="progress-track" aria-hidden="true">
+              <i style={{ width: `${((questionIndex + 1) / QUESTIONS.length) * 100}%` }} />
+            </span>
           </div>
         </header>
 
@@ -720,30 +739,14 @@ function SortQuiz({
 
       <GuidePanel items={getProgressionGuide(question, "sort")} />
 
-      <div className="answer-lane" aria-label="回答欄">
-        {selectedChords.length === 0 ? (
-          <span className="placeholder">コードをタップして並べよう</span>
-        ) : (
-          selectedChords.map((chord, index) => (
-            <button
-              className="answer-chip"
-              key={`${chord}-${index}`}
-              onClick={() => onRemoveChord(index)}
-              type="button"
-              aria-label={`${chord}を取り消す`}
-            >
-              {chord}
-            </button>
-          ))
-        )}
-      </div>
-
       <div className="chord-grid" aria-label="コードパネル">
         {CHORD_POOL.map((chord) => (
           <button
             className="chord-button"
             key={chord}
             onClick={() => onChordClick(chord)}
+            style={rootStyle(chord)}
+            data-len={Math.min(chord.length, 5)}
             type="button"
           >
             <span>{chord}</span>
@@ -762,6 +765,26 @@ function SortQuiz({
         onReveal={onReveal}
         onReset={onReset}
         onNext={onNext}
+        lane={
+      <div className="answer-lane" aria-label="回答欄">
+        {selectedChords.length === 0 ? (
+          <span className="placeholder">コードをタップして並べよう</span>
+        ) : (
+          selectedChords.map((chord, index) => (
+            <button
+              className="answer-chip"
+              key={`${chord}-${index}`}
+              onClick={() => onRemoveChord(index)}
+              style={rootStyle(chord)}
+              type="button"
+              aria-label={`${chord}を取り消す`}
+            >
+              {chord}
+            </button>
+          ))
+        )}
+      </div>
+        }
       />
     </>
   );
@@ -841,6 +864,7 @@ function QuizActions({
   onReveal,
   onReset,
   onNext,
+  lane = null,
 }) {
   const resultRef = useRef(null);
 
@@ -851,6 +875,8 @@ function QuizActions({
 
   return (
     <div className="action-zone">
+      <div className="action-dock">
+      {lane}
       <div className="button-row">
         <button className="primary-action" onClick={onCheck} type="button">
           判定
@@ -861,6 +887,7 @@ function QuizActions({
         <button className="secondary-action" onClick={onReset} type="button">
           リセット
         </button>
+      </div>
       </div>
 
       {result && (
