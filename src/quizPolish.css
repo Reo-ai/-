@@ -197,3 +197,10 @@
 .composition-app[data-quiz-theme="dark"] .app-shell .progress-track { background: #2a3348; }
 .composition-app[data-quiz-theme="dark"] .app-shell .progress-track i { background: #c8f66b; }
 .composition-app[data-quiz-theme="dark"] .app-shell .action-dock { background: rgba(17, 27, 43, .95); border-top: 1px solid #2a3348; }
+
+/* 判定：そろうまでは押せない（「あと◯個」と出す）／正解後は同じ場所が「次の問題へ」になる */
+.composition-app[data-quiz-theme] .app-shell .action-dock .button-row .next-action { margin: 0; font-size: 17px; }
+.composition-app[data-quiz-theme] .app-shell .action-dock .button-row .primary-action:disabled { opacity: .5; box-shadow: none; }
+.composition-app[data-quiz-theme="dark"] .app-shell .action-dock .button-row .next-action { background: #c8f66b; color: #15261f; }
+.composition-app[data-quiz-theme="light"] .app-shell .action-dock .button-row .next-action { background: #2d8f84; color: #fff; }
+.composition-app[data-quiz-theme] .app-shell .result-box { scroll-margin: 20px 0 190px; }

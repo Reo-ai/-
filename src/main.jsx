@@ -760,6 +760,7 @@ function SortQuiz({
         result={result}
         wrongText="惜しい！もう一度考えてみよう"
         hint={getSortHint(selectedChords, question.answer)}
+        remaining={Math.max(0, question.answer.length - selectedChords.length)}
         explanation={question.explanation}
         onCheck={onCheck}
         onReveal={onReveal}
@@ -833,6 +834,7 @@ function FeatureQuiz({
         result={result}
         wrongText="惜しい！特徴をもう一度考えてみよう"
         hint={getFeatureHint(selectedFeatures, question.features)}
+        remaining={Math.max(0, question.features.length - selectedFeatures.length)}
         explanation={question.explanation}
         onCheck={onCheck}
         onReveal={onReveal}
@@ -865,7 +867,10 @@ function QuizActions({
   onReset,
   onNext,
   lane = null,
+  remaining = 0,
 }) {
+  // 正解（または正解を見た）後は、下の固定枠の判定ボタンを「次の問題へ」に替える
+  const solved = result === "correct" || result === "revealed";
   const resultRef = useRef(null);
 
   useEffect(() => {
@@ -875,21 +880,6 @@ function QuizActions({
 
   return (
     <div className="action-zone">
-      <div className="action-dock">
-      {lane}
-      <div className="button-row">
-        <button className="primary-action" onClick={onCheck} type="button">
-          判定
-        </button>
-        <button className="answer-action" onClick={onReveal} type="button">
-          正解を見る
-        </button>
-        <button className="secondary-action" onClick={onReset} type="button">
-          リセット
-        </button>
-      </div>
-      </div>
-
       {result && (
         <div
           className={`result-box ${result !== "wrong" ? "correct" : "wrong"}`}
@@ -925,13 +915,35 @@ function QuizActions({
                 </div>
               </div>
               <DawPlayer question={question} audioContextRef={audioContextRef} />
-              <button className="next-action" onClick={onNext} type="button">
-                次の問題へ
-              </button>
             </>
           )}
         </div>
       )}
+      <div className="action-dock">
+      {lane}
+      <div className="button-row">
+        {solved ? (
+          <button className="next-action" onClick={onNext} type="button">
+            次の問題へ
+          </button>
+        ) : (
+          <button
+            className="primary-action"
+            onClick={onCheck}
+            type="button"
+            disabled={remaining > 0}
+          >
+            {remaining > 0 ? `あと${remaining}個` : "判定"}
+          </button>
+        )}
+        <button className="answer-action" onClick={onReveal} type="button">
+          正解を見る
+        </button>
+        <button className="secondary-action" onClick={onReset} type="button">
+          リセット
+        </button>
+      </div>
+      </div>
     </div>
   );
 }
